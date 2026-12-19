@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261219152807">
+<meta name="description" content="푸른숲 테니스클럽 행운권 추첨. 누구나 추첨하기를 누르면 모든 화면에서 함께 추첨됩니다">
+<script>
+(function(){
+  var BUILD="20261219152807";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>행운권 추첨 · 푸른숲 테니스클럽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261219152807">
+</head>
+<body data-mode="viewer">
+<div class="frame" aria-hidden="true"></div>
+<div class="live" id="live"><i></i><span id="liveText"></span></div>
+<div class="tools">
+  <button type="button" id="soundBtn" aria-pressed="false">소리 켜기</button>
+  <button type="button" id="fsBtn">전체 화면</button>
+</div>
+<header>
+  <img src="../icon.svg" alt="" width="240" height="240">
+  <div class="org">푸른숲 테니스클럽</div>
+  <h1>행운권 추첨</h1>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="prize" id="prize"></div>
+  <div class="stage"><span class="num idle" id="num">?</span><span class="unit" id="unit" hidden>번</span></div>
+  <div class="msg dim" id="msg" aria-live="polite"></div>
+  <button type="button" class="go" id="go">추첨하기</button>
+  <a class="hint" href="../" style="color:rgba(214,192,149,.8);display:inline-block;margin-top:1em">‹ 오늘의 코트로</a>
+</main>
+
+<section class="history">
+  <h2>당첨 번호</h2>
+  <ol id="list"></ol>
+  <p class="empty" id="empty">아직 당첨 번호가 없습니다</p>
+  <div class="reset-row"><button type="button" class="reset-open" id="resetOpen">당첨자 초기화</button></div>
+</section>
+
+<div class="lock" id="resetBox" hidden>
+  <form id="resetForm" autocomplete="off">
+    <h2>당첨자 초기화</h2>
+    <p>지금까지의 당첨 번호를 모두 지웁니다.<br>모든 화면에서 함께 지워지고 되돌릴 수 없습니다.<br>비밀번호를 입력하세요</p>
+    <input type="password" id="resetPin" inputmode="numeric" aria-label="비밀번호">
+    <button type="submit">초기화</button>
+    <button type="button" class="ghost" id="resetCancel">취소</button>
+    <div class="err" id="resetErr" aria-live="polite"></div>
+  </form>
+</div>
+<script src="app.js?v=20261219152807"></script>
+</body>
+</html>
